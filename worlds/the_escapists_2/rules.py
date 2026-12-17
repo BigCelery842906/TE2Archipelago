@@ -426,6 +426,20 @@ def set_all_location_rules(world: TheEscapists2World) -> None:
         for i in range(0, len(temp_locations)):
             world.set_rule(world.get_location(temp_locations[i]), HasAny(CP2_Unlock, RSS_Unlock, KAPOW_Unlock, HMPOFF_Unlock, FT_Unlock, A17_Unlock, USSA_Unlock))
 
+    if options.hms_orca:
+        temp_locations = []
+
+        increment = world.options.intellect_step
+        if increment != 0:
+            temp_locations.append("Intellect Stat: Max")
+
+            for i in range(30, 100, increment):
+                temp_locations.append(f"Intellect Stat: {i}")
+
+        for i in range(0, len(temp_locations)):
+            world.set_rule(world.get_location(temp_locations[i]), HasAny(CP2_Unlock, RSS_Unlock, KAPOW_Unlock, HMPOFF_Unlock, FT_Unlock, A17_Unlock, USSA_Unlock))
+
+
 def set_completion_condition(world: TheEscapists2World) -> None:
     yaml_unique_escapes_required = int(world.options.unique_escapes_required)
     if yaml_unique_escapes_required > max_escapes_possible:
