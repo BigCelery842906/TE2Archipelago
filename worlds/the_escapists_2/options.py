@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from Options import Toggle, PerGameCommonOptions, Range
+from Options import Toggle, PerGameCommonOptions, Range, Choice
 
 
 class DeathLink(Toggle):
@@ -62,6 +62,14 @@ class USSAnomaly(Toggle):
     display_name = "U.S.S. Anomaly"
     default = 0
 
+class PerPrisonChecks(Choice):
+    """Whether Stat Checks are global or per prison"""
+    display_name = "Global Stat Checks"
+    rich_text_doc = True
+    option_global = 1
+    option_per_prison = 0
+    default = 1
+
 class StrengthStep(Range):
     """How often you will send out a check for increasing your strength.
         This also changes how many Progressive Strength items you will need to receive for specific checks.
@@ -118,6 +126,7 @@ class TheEscapists2Options(PerGameCommonOptions):
     area_17: Area17
     air_force_con: AirForceCon
     uss_anomaly: USSAnomaly
+    per_prison_checks: PerPrisonChecks
     strength_step: StrengthStep
     stamina_step: StaminaStep
     intellect_step: IntellectStep

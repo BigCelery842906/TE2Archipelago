@@ -402,42 +402,230 @@ def set_all_location_rules(world: TheEscapists2World) -> None:
         world.set_rule(world.get_location("Job: Painting"), HasAny(CP2_Unlock, RSS_Unlock, FT_Unlock) & Has("Progressive Strength", items_for_40_strength) & Has("Progressive Intellect", items_for_30_intellect))
 
     options = world.options
-    if options.center_perks or options.rattlesnake_springs or options.kapow_camp or options.hmp_offshore or options.fort_tundra or options.area_17 or options.uss_anomaly:
+    if options.per_prison_checks.option_global:
+        if options.center_perks or options.rattlesnake_springs or options.kapow_camp or options.hmp_offshore or options.fort_tundra or options.area_17 or options.uss_anomaly:
+            temp_locations = []
+
+            increment = world.options.strength_step
+            if increment != 0:
+                temp_locations.append("Strength Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"Strength Stat: {i}")
+
+            increment = world.options.stamina_step
+            if increment != 0:
+                temp_locations.append("Stamina Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"Stamina Stat: {i}")
+
+            increment = world.options.intellect_step
+            if increment != 0:
+                temp_locations.append("Intellect Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"Intellect Stat: {i}")
+
+            for i in range(0, len(temp_locations)):
+                world.set_rule(world.get_location(temp_locations[i]), HasAny(CP2_Unlock, RSS_Unlock, KAPOW_Unlock, HMPOFF_Unlock, FT_Unlock, A17_Unlock, USSA_Unlock))
+
+        if options.hms_orca:
+            temp_locations = []
+
+            increment = world.options.intellect_step
+            if increment != 0:
+                temp_locations.append("Intellect Stat: Max")
+
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"Intellect Stat: {i}")
+
+            for i in range(0, len(temp_locations)):
+                world.set_rule(world.get_location(temp_locations[i]), HasAny(CP2_Unlock, RSS_Unlock, KAPOW_Unlock, HMPOFF_Unlock, FT_Unlock, A17_Unlock, USSA_Unlock, HMSO_Unlock))
+
+
+    if options.per_prison_checks.option_per_prison:
         temp_locations = []
 
         increment = world.options.strength_step
         if increment != 0:
-            temp_locations.append("Strength Stat: Max")
-            for i in range(30, 100, increment):
-                temp_locations.append(f"Strength Stat: {i}")
+            if options.center_perks:
+                temp_locations = []
+                temp_locations.append("Center Perks 2.0 - Strength Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"Center Perks 2.0 - Strength Stat: {i}")
+
+                for i in range(0, len(temp_locations)):
+                    world.set_rule(world.get_location(temp_locations[i]), HasAny(CP2_Unlock))
+
+            if options.rattlesnake_springs:
+                temp_locations = []
+                temp_locations.append("Rattlesnake Springs - Strength Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"Rattlesnake Springs - Strength Stat: {i}")
+                for i in range(0, len(temp_locations)):
+                    world.set_rule(world.get_location(temp_locations[i]), HasAny(RSS_Unlock))
+
+            if options.kapow_camp:
+                temp_locations = []
+                temp_locations.append("K.A.P.O.W Camp - Strength Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"K.A.P.O.W Camp - Strength Stat: {i}")
+                for i in range(0, len(temp_locations)):
+                    world.set_rule(world.get_location(temp_locations[i]), HasAny(KAPOW_Unlock))
+
+            if options.hmp_offshore:
+                temp_locations = []
+                temp_locations.append("H.M.P. Offshore - Strength Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"H.M.P. Offshore - Strength Stat: {i}")
+                for i in range(0, len(temp_locations)):
+                    world.set_rule(world.get_location(temp_locations[i]), HasAny(HMPOFF_Unlock))
+
+            if options.fort_tundra:
+                temp_locations = []
+                temp_locations.append("Fort Tundra - Strength Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"Fort Tundra - Strength Stat: {i}")
+                for i in range(0, len(temp_locations)):
+                    world.set_rule(world.get_location(temp_locations[i]), HasAny(FT_Unlock))
+
+            if options.area_17:
+                temp_locations = []
+                temp_locations.append("Area 17 - Strength Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"Area 17 - Strength Stat: {i}")
+                for i in range(0, len(temp_locations)):
+                    world.set_rule(world.get_location(temp_locations[i]), HasAny(A17_Unlock))
+
+            if options.uss_anomaly:
+                temp_locations = []
+                temp_locations.append("U.S.S. Anomaly - Strength Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"U.S.S. Anomaly - Strength Stat: {i}")
+                for i in range(0, len(temp_locations)):
+                    world.set_rule(world.get_location(temp_locations[i]), HasAny(USSA_Unlock))
 
         increment = world.options.stamina_step
         if increment != 0:
-            temp_locations.append("Stamina Stat: Max")
-            for i in range(30, 100, increment):
-                temp_locations.append(f"Stamina Stat: {i}")
+            if options.center_perks:
+                temp_locations = []
+                temp_locations.append("Center Perks 2.0 - Stamina Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"Center Perks 2.0 - Stamina Stat: {i}")
+                for i in range(0, len(temp_locations)):
+                    world.set_rule(world.get_location(temp_locations[i]), HasAny(CP2_Unlock))
+
+            if options.rattlesnake_springs:
+                temp_locations = []
+                temp_locations.append("Rattlesnake Springs - Stamina Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"Rattlesnake Springs - Stamina Stat: {i}")
+                for i in range(0, len(temp_locations)):
+                    world.set_rule(world.get_location(temp_locations[i]), HasAny(RSS_Unlock))
+
+            if options.kapow_camp:
+                temp_locations = []
+                temp_locations.append("K.A.P.O.W Camp - Stamina Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"K.A.P.O.W Camp - Stamina Stat: {i}")
+                for i in range(0, len(temp_locations)):
+                    world.set_rule(world.get_location(temp_locations[i]), HasAny(KAPOW_Unlock))
+
+            if options.hmp_offshore:
+                temp_locations = []
+                temp_locations.append("H.M.P. Offshore - Stamina Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"H.M.P. Offshore - Stamina Stat: {i}")
+                for i in range(0, len(temp_locations)):
+                    world.set_rule(world.get_location(temp_locations[i]), HasAny(HMPOFF_Unlock))
+
+            if options.fort_tundra:
+                temp_locations = []
+                temp_locations.append("Fort Tundra - Stamina Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"Fort Tundra - Stamina Stat: {i}")
+                for i in range(0, len(temp_locations)):
+                    world.set_rule(world.get_location(temp_locations[i]), HasAny(FT_Unlock))
+
+            if options.area_17:
+                temp_locations = []
+                temp_locations.append("Area 17 - Stamina Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"Area 17 - Stamina Stat: {i}")
+                for i in range(0, len(temp_locations)):
+                    world.set_rule(world.get_location(temp_locations[i]), HasAny(A17_Unlock))
+
+            if options.uss_anomaly:
+                temp_locations = []
+                temp_locations.append("U.S.S. Anomaly - Stamina Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"U.S.S. Anomaly - Stamina Stat: {i}")
+                for i in range(0, len(temp_locations)):
+                    world.set_rule(world.get_location(temp_locations[i]), HasAny(USSA_Unlock))
 
         increment = world.options.intellect_step
         if increment != 0:
-            temp_locations.append("Intellect Stat: Max")
-            for i in range(30, 100, increment):
-                temp_locations.append(f"Intellect Stat: {i}")
+            if options.center_perks:
+                temp_locations = []
+                temp_locations.append("Center Perks 2.0 - Intellect Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"Center Perks 2.0 - Intellect Stat: {i}")
+                for i in range(0, len(temp_locations)):
+                    world.set_rule(world.get_location(temp_locations[i]), HasAny(CP2_Unlock))
 
-        for i in range(0, len(temp_locations)):
-            world.set_rule(world.get_location(temp_locations[i]), HasAny(CP2_Unlock, RSS_Unlock, KAPOW_Unlock, HMPOFF_Unlock, FT_Unlock, A17_Unlock, USSA_Unlock))
+            if options.rattlesnake_springs:
+                temp_locations = []
+                temp_locations.append("Rattlesnake Springs - Intellect Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"Rattlesnake Springs - Intellect Stat: {i}")
+                for i in range(0, len(temp_locations)):
+                    world.set_rule(world.get_location(temp_locations[i]), HasAny(RSS_Unlock))
 
-    if options.hms_orca:
-        temp_locations = []
+            if options.kapow_camp:
+                temp_locations = []
+                temp_locations.append("K.A.P.O.W Camp - Intellect Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"K.A.P.O.W Camp - Intellect Stat: {i}")
+                for i in range(0, len(temp_locations)):
+                    world.set_rule(world.get_location(temp_locations[i]), HasAny(KAPOW_Unlock))
 
-        increment = world.options.intellect_step
-        if increment != 0:
-            temp_locations.append("Intellect Stat: Max")
+            if options.hmp_offshore:
+                temp_locations = []
+                temp_locations.append("H.M.P. Offshore - Intellect Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"H.M.P. Offshore - Intellect Stat: {i}")
+                for i in range(0, len(temp_locations)):
+                    world.set_rule(world.get_location(temp_locations[i]), HasAny(HMPOFF_Unlock))
 
-            for i in range(30, 100, increment):
-                temp_locations.append(f"Intellect Stat: {i}")
+            if options.fort_tundra:
+                temp_locations = []
+                temp_locations.append("Fort Tundra - Intellect Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"Fort Tundra - Intellect Stat: {i}")
+                for i in range(0, len(temp_locations)):
+                    world.set_rule(world.get_location(temp_locations[i]), HasAny(FT_Unlock))
 
-        for i in range(0, len(temp_locations)):
-            world.set_rule(world.get_location(temp_locations[i]), HasAny(CP2_Unlock, RSS_Unlock, KAPOW_Unlock, HMPOFF_Unlock, FT_Unlock, A17_Unlock, USSA_Unlock))
+            if options.area_17:
+                temp_locations = []
+                temp_locations.append("Area 17 - Intellect Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"Area 17 - Intellect Stat: {i}")
+                for i in range(0, len(temp_locations)):
+                    world.set_rule(world.get_location(temp_locations[i]), HasAny(A17_Unlock))
+
+            if options.uss_anomaly:
+                temp_locations = []
+                temp_locations.append("U.S.S. Anomaly - Intellect Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"U.S.S. Anomaly - Intellect Stat: {i}")
+                for i in range(0, len(temp_locations)):
+                    world.set_rule(world.get_location(temp_locations[i]), HasAny(USSA_Unlock))
+
+            if  options.hms_orca:
+                temp_locations = []
+                temp_locations.append("H.M.S. Orca - Intellect Stat: Max")
+                for i in range(30, 100, increment):
+                    temp_locations.append(f"H.M.S. Orca - Intellect Stat: {i}")
+                for i in range(0, len(temp_locations)):
+                    world.set_rule(world.get_location(temp_locations[i]), HasAny(HMSO_Unlock))
 
 
 def set_completion_condition(world: TheEscapists2World) -> None:
