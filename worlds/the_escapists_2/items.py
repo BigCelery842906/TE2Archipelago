@@ -80,6 +80,37 @@ ITEM_NAME_TO_ID = {
     "Progressive Stamina": 236,
     "Progressive Intellect": 237,
 
+    "Center Perks 2.0 - Progressive Strength": 1001,
+    "Center Perks 2.0 - Progressive Stamina": 1002,
+    "Center Perks 2.0 - Progressive Intellect": 1003,
+
+    "Rattlesnake Springs - Progressive Strength": 2001,
+    "Rattlesnake Springs - Progressive Stamina": 2002,
+    "Rattlesnake Springs - Progressive Intellect": 2003,
+
+    "K.A.P.O.W Camp - Progressive Strength": 3001,
+    "K.A.P.O.W Camp - Progressive Stamina": 3002,
+    "K.A.P.O.W Camp - Progressive Intellect": 3003,
+
+    "H.M.P. Offshore - Progressive Strength": 4001,
+    "H.M.P. Offshore - Progressive Stamina": 4002,
+    "H.M.P. Offshore - Progressive Intellect": 4003,
+
+    "Fort Tundra - Progressive Strength": 5001,
+    "Fort Tundra - Progressive Stamina": 5002,
+    "Fort Tundra - Progressive Intellect": 5003,
+
+    "Area 17 - Progressive Strength": 6001,
+    "Area 17 - Progressive Stamina": 6002,
+    "Area 17 - Progressive Intellect": 6003,
+
+    "U.S.S. Anomaly - Progressive Strength": 7001,
+    "U.S.S. Anomaly - Progressive Stamina": 7002,
+    "U.S.S. Anomaly - Progressive Intellect": 7003,
+
+    "H.M.S. Orca - Progressive Intellect": 9003,
+
+
     # --- TRAPS - Starting from 240
     "Max Heat Trap": 240,
     "Cell Search Trap": 241,
@@ -172,6 +203,37 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Progressive Strength": ItemClassification.progression,
     "Progressive Stamina": ItemClassification.progression,
     "Progressive Intellect": ItemClassification.progression,
+
+    "Center Perks 2.0 - Progressive Strength": ItemClassification.progression,
+    "Center Perks 2.0 - Progressive Stamina": ItemClassification.progression,
+    "Center Perks 2.0 - Progressive Intellect": ItemClassification.progression,
+
+    "Rattlesnake Springs - Progressive Strength": ItemClassification.progression,
+    "Rattlesnake Springs - Progressive Stamina": ItemClassification.progression,
+    "Rattlesnake Springs - Progressive Intellect": ItemClassification.progression,
+
+    "K.A.P.O.W Camp - Progressive Strength": ItemClassification.progression,
+    "K.A.P.O.W Camp - Progressive Stamina": ItemClassification.progression,
+    "K.A.P.O.W Camp - Progressive Intellect": ItemClassification.progression,
+
+    "H.M.P. Offshore - Progressive Strength": ItemClassification.progression,
+    "H.M.P. Offshore - Progressive Stamina": ItemClassification.progression,
+    "H.M.P. Offshore - Progressive Intellect": ItemClassification.progression,
+
+    "Fort Tundra - Progressive Strength": ItemClassification.progression,
+    "Fort Tundra - Progressive Stamina": ItemClassification.progression,
+    "Fort Tundra - Progressive Intellect": ItemClassification.progression,
+
+    "Area 17 - Progressive Strength": ItemClassification.progression,
+    "Area 17 - Progressive Stamina": ItemClassification.progression,
+    "Area 17 - Progressive Intellect": ItemClassification.progression,
+
+    "U.S.S. Anomaly - Progressive Strength": ItemClassification.progression,
+    "U.S.S. Anomaly - Progressive Stamina": ItemClassification.progression,
+    "U.S.S. Anomaly - Progressive Intellect": ItemClassification.progression,
+
+    "H.M.S. Orca - Progressive Intellect": ItemClassification.progression,
+
 
     # --- TOOL BLUEPRINTS
     "Blueprint: Multitool": ItemClassification.progression,
@@ -369,17 +431,69 @@ def create_all_items(world: TheEscapists2World) -> None:
         itempool.append(world.create_item(prisonUnlock))
 
     # Stats
+    options = world.options
     if generate_Stats:
         generate_Intellect = True
+
         increment = world.options.strength_step
         if world.options.strength_step != 0:
-            for i in range(30, 100, increment):
-                itempool.append(world.create_item("Progressive Strength"))
+            if options.per_prison_checks.option_global:
+                for i in range(30, 100, increment):
+                    itempool.append(world.create_item("Progressive Strength"))
+
+            if options.per_prison_checks.option_per_prison:
+                if options.center_perks:
+                    for i in range(30, 100, increment):
+                        itempool.append(world.create_item("Center Perks 2.0 - Progressive Strength"))
+                if options.rattlesnake_springs:
+                    for i in range(30, 100, increment):
+                        itempool.append(world.create_item("Rattlesnake Springs - Progressive Strength"))
+                if options.kapow_camp:
+                    for i in range(30, 100, increment):
+                        itempool.append(world.create_item("K.A.P.O.W Camp - Progressive Strength"))
+                if options.hmp_offshore:
+                    for i in range(30, 100, increment):
+                        itempool.append(world.create_item("H.M.P. Offshore - Progressive Strength"))
+                if options.fort_tundra:
+                    for i in range(30, 100, increment):
+                        itempool.append(world.create_item("Fort Tundra - Progressive Strength"))
+                if options.area_17:
+                    for i in range(30, 100, increment):
+                        itempool.append(world.create_item("Area 17 - Progressive Strength"))
+                if options.uss_anomaly:
+                    for i in range(30, 100, increment):
+                        itempool.append(world.create_item("U.S.S. Anomaly - Progressive Strength"))
+
 
         increment = world.options.stamina_step
         if world.options.stamina_step != 0:
-            for i in range(30, 100, increment):
-                itempool.append(world.create_item("Progressive Stamina"))
+            if options.per_prison_checks.option_global:
+                for i in range(30, 100, increment):
+                    itempool.append(world.create_item("Progressive Stamina"))
+
+            if options.per_prison_checks.option_per_prison:
+                if options.center_perks:
+                    for i in range(30, 100, increment):
+                        itempool.append(world.create_item("Center Perks 2.0 - Progressive Stamina"))
+                if options.rattlesnake_springs:
+                    for i in range(30, 100, increment):
+                        itempool.append(world.create_item("Rattlesnake Springs - Progressive Stamina"))
+                if options.kapow_camp:
+                    for i in range(30, 100, increment):
+                        itempool.append(world.create_item("K.A.P.O.W Camp - Progressive Stamina"))
+                if options.hmp_offshore:
+                    for i in range(30, 100, increment):
+                        itempool.append(world.create_item("H.M.P. Offshore - Progressive Stamina"))
+                if options.fort_tundra:
+                    for i in range(30, 100, increment):
+                        itempool.append(world.create_item("Fort Tundra - Progressive Stamina"))
+                if options.area_17:
+                    for i in range(30, 100, increment):
+                        itempool.append(world.create_item("Area 17 - Progressive Stamina"))
+                if options.uss_anomaly:
+                    for i in range(30, 100, increment):
+                        itempool.append(world.create_item("U.S.S. Anomaly - Progressive Stamina"))
+
     else:
         world.options.strength_step.value = 0
         world.options.stamina_step.value = 0
@@ -387,8 +501,33 @@ def create_all_items(world: TheEscapists2World) -> None:
     if generate_Intellect:
         increment = world.options.intellect_step
         if world.options.intellect_step != 0:
-            for i in range(30, 100, increment):
-                itempool.append(world.create_item("Progressive Intellect"))
+            if options.per_prison_checks.option_global:
+                for i in range(30, 100, increment):
+                    itempool.append(world.create_item("Progressive Intellect"))
+
+            if options.per_prison_checks.option_per_prison:
+                if options.center_perks:
+                    for i in range(30, 100, increment):
+                        itempool.append(world.create_item("Center Perks 2.0 - Progressive Intellect"))
+                if options.rattlesnake_springs:
+                    for i in range(30, 100, increment):
+                        itempool.append(world.create_item("Rattlesnake Springs - Progressive Intellect"))
+                if options.kapow_camp:
+                    for i in range(30, 100, increment):
+                        itempool.append(world.create_item("K.A.P.O.W Camp - Progressive Intellect"))
+                if options.hmp_offshore:
+                    for i in range(30, 100, increment):
+                        itempool.append(world.create_item("H.M.P. Offshore - Progressive Intellect"))
+                if options.fort_tundra:
+                    for i in range(30, 100, increment):
+                        itempool.append(world.create_item("Fort Tundra - Progressive Intellect"))
+                if options.area_17:
+                    for i in range(30, 100, increment):
+                        itempool.append(world.create_item("Area 17 - Progressive Intellect"))
+                if options.uss_anomaly:
+                    for i in range(30, 100, increment):
+                        itempool.append(world.create_item("U.S.S. Anomaly - Progressive Intellect"))
+
     else:
         world.options.intellect_step.value = 0
 
