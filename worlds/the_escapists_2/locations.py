@@ -439,8 +439,9 @@ def create_regular_locations(world: TheEscapists2World) -> None:
     #Stats
     options = world.options
 
-    if options.per_prison_checks.option_global:
+    if options.per_prison_checks.value == options.per_prison_checks.option_global:
 
+        logging.warning("Global Option Picked.")
         if options.center_perks or options.rattlesnake_springs or options.kapow_camp or options.hmp_offshore or options.fort_tundra or options.area_17 or options.uss_anomaly:
             temp_locations = []
 
@@ -471,7 +472,8 @@ def create_regular_locations(world: TheEscapists2World) -> None:
             global_region_locations = get_location_names_with_ids(temp_locations)
             global_region.add_locations(global_region_locations)
 
-    if options.per_prison_checks.option_per_prison:
+    if options.per_prison_checks.value == options.per_prison_checks.option_per_prison:
+        logging.warning("Per Prison Option Picked.")
         temp_locations = []
 
         increment = world.options.strength_step
