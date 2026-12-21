@@ -437,11 +437,11 @@ def create_all_items(world: TheEscapists2World) -> None:
 
         increment = world.options.strength_step
         if world.options.strength_step != 0:
-            if options.per_prison_checks.option_global:
+            if options.per_prison_checks.value == options.per_prison_checks.option_global:
                 for i in range(30, 100, increment):
                     itempool.append(world.create_item("Progressive Strength"))
 
-            if options.per_prison_checks.option_per_prison:
+            if options.per_prison_checks.value == options.per_prison_checks.option_per_prison:
                 if options.center_perks:
                     for i in range(30, 100, increment):
                         itempool.append(world.create_item("Center Perks 2.0 - Progressive Strength"))
@@ -467,11 +467,11 @@ def create_all_items(world: TheEscapists2World) -> None:
 
         increment = world.options.stamina_step
         if world.options.stamina_step != 0:
-            if options.per_prison_checks.option_global:
+            if options.per_prison_checks.value == options.per_prison_checks.option_global:
                 for i in range(30, 100, increment):
                     itempool.append(world.create_item("Progressive Stamina"))
 
-            if options.per_prison_checks.option_per_prison:
+            if options.per_prison_checks.value == options.per_prison_checks.option_per_prison:
                 if options.center_perks:
                     for i in range(30, 100, increment):
                         itempool.append(world.create_item("Center Perks 2.0 - Progressive Stamina"))
@@ -501,11 +501,11 @@ def create_all_items(world: TheEscapists2World) -> None:
     if generate_Intellect:
         increment = world.options.intellect_step
         if world.options.intellect_step != 0:
-            if options.per_prison_checks.option_global:
+            if options.per_prison_checks.value == options.per_prison_checks.option_global:
                 for i in range(30, 100, increment):
                     itempool.append(world.create_item("Progressive Intellect"))
 
-            if options.per_prison_checks.option_per_prison:
+            if options.per_prison_checks.value == options.per_prison_checks.option_per_prison:
                 if options.center_perks:
                     for i in range(30, 100, increment):
                         itempool.append(world.create_item("Center Perks 2.0 - Progressive Intellect"))
@@ -527,6 +527,9 @@ def create_all_items(world: TheEscapists2World) -> None:
                 if options.uss_anomaly:
                     for i in range(30, 100, increment):
                         itempool.append(world.create_item("U.S.S. Anomaly - Progressive Intellect"))
+                if options.hms_orca:
+                    for i in range(30, 100, increment):
+                        itempool.append(world.create_item("H.M.S. Orca - Progressive Intellect"))
 
     else:
         world.options.intellect_step.value = 0
